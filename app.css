@@ -1,168 +1,280 @@
-*{
-    font-family: Arial, Helvetica, sans-serif;
+/* ------------------------------------------------------------------
+   Weather App
+   Idea: a clear sky over a dark horizon. One bold thing (the huge
+   temperature numeral next to a flat sun disc); everything else quiet.
+------------------------------------------------------------------- */
+
+:root {
+    --sky: #d5e6f2;
+    --sky-glass: rgba(255, 255, 255, 0.55);
+    --ink: #0f2a43;
+    --ink-soft: #3f5b74;
+    --sun: #f2b04c;
+
+    --font: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --measure: 38rem;
 }
 
-body{
-    background-color: aqua;
-    height: 500px;
-    background-position: center;
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
-.container{
-    width: 50%;
-    background-color: white;
-    align-self: center;
-    display: block;
-    margin: 100px auto;
-    border-radius: 10px;
-    padding-bottom: 50px;
-    box-shadow: 5px 10px 20px black;
-    padding-top: 40px;
-   
-}
-
-.app-title{
-    width: 100%;
-    height: 150px;
-    border-radius: 10px 10px 0 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-}
-
-.app-title h3{
-    text-align: center;
-    padding: 15px;
-    margin: 0 auto;
-    font-size: 1.2rem;
-    color: #333;
-}
-
-#search{
-    display: block;
-    margin-left: auto;;
-    margin-right: auto;
-    padding: 5px;
-    padding-left: 15px;
-    font-size: 20px;
-    width: 50%;
-    height: 20px;
-    border-radius: 5px;
-    outline: none;
-    border: 3px solid steelblue;
-}
-
-.notification{
-    background-color: white;
-    display: none;
-}
-
-.notification p{
-    color: maroon;
-    font-size: 1.2em;
+body {
     margin: 0;
-    text-align: center;
-    padding: 10px 0;
-}
-
-.weather-container{
-    width: 100%;
-    height: 260px;
-    background-color: white;
-    margin-top: 20px;
-}
-.weather-icon{
-    width: 100%;
-    height: 128px;
+    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    
+    flex-direction: column;
+    background: var(--sky);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
 }
 
-.weather-icon i{
-    margin-top: -40px;
-    font-size: 30px;
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ---------- Layout ---------- */
+
+.container {
+    flex: 1;
+    width: min(100% - 3rem, var(--measure));
+    margin-inline: auto;
+    padding-block: clamp(2.5rem, 9vh, 5.5rem) 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* ---------- Search ---------- */
+
+.app-title {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    column-gap: 1rem;
+}
+
+.app-title h1 {
+    grid-column: 1 / -1;
+    max-width: 15ch;
+    margin: 0 0 1.75rem;
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 650;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+}
+
+#search {
+    width: 100%;
+    height: 3rem;
+    padding: 0;
+    border: 0;
+    border-bottom: 2px solid var(--ink);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.375rem;
+    font-weight: 500;
+}
+
+#search::placeholder {
+    color: var(--ink-soft);
+    opacity: 1;
+}
+
+#search:focus {
+    outline: none;
+    border-bottom-width: 4px;
+}
+
+#search:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 6px;
 }
 
 .location-icon {
-    margin-top: 10px;
-    width: 50px;  /* Set the width of the rectangle */
-    height: 50px;  /* Set the height of the rectangle */
-    background-color: #f0f8ff;  /* Light background color for the rectangle */
-    display: flex;
-    justify-content: center;  /* Horizontally center the icon */
-    align-items: center;  /* Vertically center the icon */
-    border-radius: 10px;  /* Rounded corners */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);  /* Subtle shadow */
-}
-
-.location-icon i {
-    font-size: 24px;  /* Adjust the icon size */
-    color: steelblue;  /* Icon color */
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--sky);
+    font-size: 1.1rem;
     cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.temprature-value{
-    width: 100%;
-    height: 60px;
+.location-icon:hover {
+    background: var(--sun);
+    color: var(--ink);
 }
 
-.temprature-value p{
-    padding: 0;
-    margin: 0;
-    color: #293251;
-    font-size: 4em;
-    text-align: center;
+.location-icon:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
 }
 
-.temparature-value span{
-    color: #293251;
-    font-size: 0.5em;
+/* ---------- Status message (only visible when it has content) ---------- */
+
+.notificatoin:empty {
+    display: none;
 }
 
-.temprature-description{
-    padding: 0;
-    margin: 0;
-    color: #293251;
-    text-align: center;
-    font-size: 1.2em;
+.notificatoin:not(:empty) {
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--ink);
+    background: var(--sky-glass);
+    font-weight: 500;
 }
 
-.location p{
-    margin: 0;
-    padding: 0;
-    color: #293251;
-    text-align: center;
-    font-size: 0.8em;
-}
+/* ---------- Weather ---------- */
 
-div.relative{
-    position: absolute;
-    top: 600px;
-    right: 120px;
-}
-
-footer{
-    display: flex;
-    justify-content: center;
+.weather-container {
+    display: grid;
+    grid-template-columns: auto 1fr;
     align-items: center;
-    color: rgb(14, 100, 171);
-    font-size: 18px;
-}
-footer a{
-    color: rgb(14, 100, 171);
-    text-decoration: none;
-    margin: 0 10px;
+    column-gap: clamp(1.25rem, 4vw, 2.5rem);
+    margin-top: 0.5rem;
 }
 
-footer a:hover{
-    color: #293251;
+.weather-icon {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    display: grid;
+    place-items: center;
+    width: clamp(6rem, 22vw, 8.5rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--sun);
+    color: var(--ink);
+    font-size: clamp(2.25rem, 8vw, 3.25rem);
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-@media (max-width: 768px) {
+.temprature-value,
+.temprature-description,
+.location {
+    grid-column: 2;
+}
+
+.temprature-value p {
+    margin: 0;
+    font-size: clamp(4.5rem, 17vw, 8.5rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+}
+
+.temprature-value span {
+    margin-left: 0.04em;
+    font-size: 0.36em;
+    font-weight: 500;
+    letter-spacing: 0;
+    vertical-align: top;
+    position: relative;
+    top: 0.2em;
+}
+
+.temprature-description p {
+    margin: 0.75rem 0 0;
+    font-size: clamp(1.25rem, 3.5vw, 1.6rem);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.temprature-description p::first-letter {
+    text-transform: uppercase;
+}
+
+.location p {
+    margin: 0.2rem 0 0;
+    color: var(--ink-soft);
+    font-size: 1.125rem;
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(1.75rem);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ---------- Footer (the horizon) ---------- */
+
+footer {
+    padding: 1.25rem max(1.5rem, calc((100% - var(--measure)) / 2));
+    background: var(--ink);
+    color: var(--sky);
+    font-size: 0.9rem;
+}
+
+footer a {
+    color: var(--sun);
+    text-underline-offset: 0.2em;
+}
+
+footer a:focus-visible {
+    outline: 3px solid var(--sun);
+    outline-offset: 3px;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 30rem) {
     .container {
-        width: 90%;
+        width: min(100% - 2rem, var(--measure));
+        gap: 1.5rem;
+    }
+
+    .weather-container {
+        grid-template-columns: 1fr;
+    }
+
+    .weather-icon,
+    .temprature-value,
+    .temprature-description,
+    .location {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .weather-icon {
+        margin-bottom: 1.25rem;
+    }
+
+    footer {
+        padding-inline: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .weather-icon {
+        animation: none;
+    }
+
+    .location-icon {
+        transition: none;
     }
 }
